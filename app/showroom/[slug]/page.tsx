@@ -106,7 +106,7 @@ export default async function ModelPage({ params, searchParams }: { params: Prom
           <div aria-hidden className="absolute inset-0 -z-20 opacity-[0.1] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_55%,transparent_25%,#000_90%)]" style={{ backgroundImage: "url(/backgrounds/mercedes-stars.svg)", backgroundSize: "cover", backgroundPosition: "center" }} />
         )}
         {hero.src ? (
-          <Image src={hero.src} alt={fullName(m)} fill priority quality={85} sizes="100vw" className={photo ? "-z-10 object-cover" : (hero.stars ? "-z-10 object-contain object-center px-[6vw] pb-24 pt-32 md:px-[10vw] md:pb-16 md:pt-24" : "-z-10 object-contain object-center px-[3vw] pb-48 pt-40 md:pb-40 md:pt-40")} style={photo ? { objectPosition: hero.focus } : hero.flip ? { transform: "scaleX(-1)" } : undefined} />
+          <Image src={hero.src} alt={fullName(m)} fill priority quality={85} sizes="100vw" className={photo ? "-z-10 object-cover" : (hero.stars ? "-z-10 object-contain object-center px-[2vw] pb-20 pt-28 md:px-[4vw] md:pb-10 md:pt-20" : "-z-10 object-contain object-center px-[3vw] pb-48 pt-40 md:pb-40 md:pt-40")} style={photo ? { objectPosition: hero.focus } : hero.stars ? { transform: `${hero.flip ? "scaleX(-1) " : ""}translate(${hero.flip ? "-" : ""}6%, -4%) scale(${hero.scale})` } : undefined} />
         ) : (
           <div className="absolute inset-0 -z-10 grid place-items-center text-muted">Images coming soon</div>
         )}

@@ -27,6 +27,10 @@ export function versionOf(m: Model, v?: string): Variant {
   return m.variants.find((x) => x.id === v) ?? m.variants[0];
 }
 
+/** Mercedes hero cut-out size (1 = fitted to the hero). Most are enlarged; cut-outs that already fill their frame are enlarged less. */
+const HERO_SCALE_DEFAULT = 1.38;
+const HERO_SCALE: Record<string, number> = { "mercedes-benz-c-class": 1.0, "mercedes-benz-gla": 1.0, "mercedes-benz-gle": 0.85, "mercedes-benz-gle-coupe": 0.6, "mercedes-benz-glc-coupe": 1.2, "mercedes-benz-gls-maybach": 1.15 };
+
 export function buildVehiclePage(m: Model, versionId?: string) {
   const version = versionOf(m, versionId);
   const pg: PageGroups | undefined = m.cms?.page;
@@ -36,11 +40,11 @@ export function buildVehiclePage(m: Model, versionId?: string) {
     // Mercedes-Benz cars: the colour cut-out on the star-pattern background, instead of a photo. (Falls back to the photo if there is no cut-out.)
     if (m.brand === "Mercedes-Benz") {
       const c = pickColour(m, version.id) ?? cutouts(m)[0];
-      if (c) return { src: c.src, focus: "50% 50%", kind: "studio" as const, stars: true, flip: FACES_LEFT.has(m.slug) };
+      if (c) return { src: c.src, focus: "50% 50%", kind: "studio" as const, stars: true, flip: FACES_LEFT.has(m.slug), scale: HERO_SCALE[m.slug] ?? HERO_SCALE_DEFAULT };
     }
     const src = pg?.heroByVersion[version.id];
     const base = src ? { src, focus: "50% 50%", kind: "photo" as const } : heroImage(m);
-    return { ...base, stars: false, flip: false };
+    return { ...base, stars: false, flip: false, scale: 1 };
   })();
 
   // Exterior
