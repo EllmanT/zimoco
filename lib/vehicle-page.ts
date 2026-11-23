@@ -1,7 +1,7 @@
 // Builds everything the vehicle page shows for ONE version of a model.
 // Prismic rows tagged for a version win; older data (colour_options, exterior/interior shots, base spec) is the fallback,
 // so existing vehicles keep working before anyone fills in the new groups.
-import { colourHex, colourOptions, fromPrice, gallery, heroImage, kwLabel, nmLabel, specFor, type Model, type PageGroups, type Variant } from "@/lib/catalogue";
+import { FACES_LEFT, colourHex, colourOptions, cutouts, fromPrice, gallery, heroImage, pickColour, kwLabel, nmLabel, specFor, type Model, type PageGroups, type Variant } from "@/lib/catalogue";
 
 export type View = { angle: string; src: string };
 export type ViewSet = { name: string; hex?: string; views: View[] };
@@ -33,8 +33,14 @@ export function buildVehiclePage(m: Model, versionId?: string) {
   const spec = specFor(m, version.id);
 
   const hero = (() => {
+    // Mercedes-Benz cars: the colour cut-out on the star-pattern background, instead of a photo. (Falls back to the photo if there is no cut-out.)
+    if (m.brand === "Mercedes-Benz") {
+      const c = pickColour(m, version.id) ?? cutouts(m)[0];
+      if (c) return { src: c.src, focus: "50% 50%", kind: "studio" as const, stars: true, flip: FACES_LEFT.has(m.slug) };
+    }
     const src = pg?.heroByVersion[version.id];
-    return src ? { src, focus: "50% 50%", kind: "photo" as const } : heroImage(m);
+    const base = src ? { src, focus: "50% 50%", kind: "photo" as const } : heroImage(m);
+    return { ...base, stars: false, flip: false };
   })();
 
   // Exterior
