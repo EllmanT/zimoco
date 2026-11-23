@@ -80,6 +80,9 @@ export function buildVehiclePage(m: Model, versionId?: string) {
     highlights = imgs.map((src, i) => ({ title: titles[i][0], text: titles[i][1], src }));
   }
 
+  // A tile with no picture would render as an empty dark box, so only tiles with an image are kept (the bento adapts to 3, 4 or 5).
+  highlights = highlights.filter((h) => !!h.src).slice(0, 5);
+
   // Equipment
   const equipment = forVersion(pg?.equipment ?? [], version.id);
   const equipmentCategories = [...new Set(equipment.map((e) => e.category))];
