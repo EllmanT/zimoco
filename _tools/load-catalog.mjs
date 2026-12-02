@@ -74,6 +74,29 @@ for (const f of files) {
 const index = new Map();
 const addIdx = (key, ref) => key && !index.has(key) && index.set(key, ref);
 
+// Optional `images` on a model: { hero, card, exterior: [{url, caption}], interior: [{url, caption}] }.
+// Only applied to NEW vehicles (existing vehicles keep their images). Files are downloaded and uploaded as Prismic assets.
+async function imageFields(m) {
+  const im = m.images;
+  if (!im) return {};
+  const cache = new Map();
+  const asset = async (url, alt) => {
+    if (!cache.has(url)) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`image ${url}: ${res.status}`);
+      cache.set(url, migration.createAsset(Buffer.from(await res.arrayBuffer()), path.basename(new URL(url).pathname), { alt }));
+    }
+    return cache.get(url);
+  };
+  const alt = `${m.model_name}`;
+  const out = {};
+  if (im.hero) out.hero_image = await asset(im.hero, alt);
+  if (im.card) out.card_image = await asset(im.card, alt);
+  if (im.exterior?.length) out.exterior_shots = await Promise.all(im.exterior.map(async (e) => clean({ image: await asset(e.url, `${alt}, ${e.caption ?? "exterior"}`), caption: txt(e.caption) })));
+  if (im.interior?.length) out.interior_shots = await Promise.all(im.interior.map(async (e) => clean({ image: await asset(e.url, `${alt}, ${e.caption ?? "interior"}`), caption: txt(e.caption) })));
+  return out;
+}
+
 const built = [];
 for (const { brand, m } of all) {
   if (!/^[a-z0-9][a-z0-9._-]*$/.test(m.uid)) warn(`bad uid ${m.uid}`);
@@ -106,6 +129,7 @@ for (const { brand, m } of all) {
     }),
     faq: (m.faq ?? []).map((q) => ({ question: q.question, answer: para(q.answer) })),
     meta_title: txt(m.meta_title), meta_description: txt(m.meta_description),
+    ...(have ? {} : await imageFields(m)),
   });
   built.push({ brand, m, data, have });
 }
