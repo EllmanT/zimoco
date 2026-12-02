@@ -458,6 +458,7 @@ export const SHOWROOM_IMAGE_SCALE: Record<string, number> = {
   "mercedes-benz-gla": 0.7, "mercedes-benz-c-class": 0.7,
   "mercedes-benz-gle": 0.6, "mercedes-benz-gle-coupe": 0.6,
   "jeep-wrangler": 0.6, "jeep-cherokee": 0.6, "jeep-grand-cherokee": 0.6,
+  "chery-tiggo-4-pro": 0.58, "chery-tiggo-7-pro": 0.6, "chrysler-pacifica": 0.82,
 };
 
 /** Mercedes-Benz Trucks & Buses, FUSO and Freightliner are presented together as one "Commercial" entry (brand filter, homepage pill). */
