@@ -447,6 +447,7 @@ export const FACES_LEFT = new Set([
   "mitsubishi-triton", "haval-jolion", "haval-h6", "gwm-p300", "gwm-tank-300", "gwm-tank-500",
   "mercedes-benz-a-class", "mercedes-benz-cla", "mercedes-benz-v-class", "mercedes-benz-glc", "mercedes-benz-glc-coupe", "mercedes-benz-g-class", "mercedes-benz-e-class",
   "dodge-durango", "jeep-wrangler", "jeep-cherokee", "chrysler-pacifica",
+  "chery-tiggo-4-pro", "chery-tiggo-7-pro",
 ]);
 
 /**
@@ -464,7 +465,7 @@ export const COMMERCIAL_BRANDS = new Set(["Mercedes-Benz Trucks & Buses", "FUSO"
 
 /** Brands Zimoco sells. Anything else left in Prismic (old Starbell brands) stays hidden on the site. */
 export const ZIMOCO_BRANDS = new Set([
-  "Mercedes-Benz", "Jeep", "Chrysler", "Dodge", "Fiat", "Alfa Romeo", "Mitsubishi", "Haval", "GWM",
+  "Mercedes-Benz", "Jeep", "Chrysler", "Dodge", "Fiat", "Alfa Romeo", "Mitsubishi", "Haval", "GWM", "Chery",
   "Mercedes-Benz Trucks & Buses", "FUSO", "Freightliner",
 ]);
 
